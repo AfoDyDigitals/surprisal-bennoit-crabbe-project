@@ -1,0 +1,5 @@
+Put the corpora here (not committed).
+
+- StructuralCost: `StructuralCost_critical.csv` and `StructuralCost_control.csv`
+  from https://nakala.fr/10.34847/nkl.7c467lyv (CC BY-NC 4.0)
+- Natural Stories: `git clone https://github.com/languageMIT/naturalstories data/naturalstories`
