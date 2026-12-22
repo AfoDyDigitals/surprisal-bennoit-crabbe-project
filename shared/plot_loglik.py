@@ -10,12 +10,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-LAMS = [1, 2, 4, 8]
 out, files = sys.argv[1], sys.argv[2:]
 fig, axes = plt.subplots(1, len(files), figsize=(4.5 * len(files), 3.5), squeeze=False)
 for ax, f in zip(axes[0], files):
     d = pd.read_csv(f).set_index("model")
     gain = (d.loglik - d.loglik["base"]) / d.n
+    LAMS = sorted(int(m[3:]) for m in d.index if m.startswith("lam"))
     lam = [gain[f"lam{l}"] for l in LAMS]
     best = LAMS[lam.index(max(lam))]
     ax.plot(LAMS, lam, "o-", label="lossy surprisal")
