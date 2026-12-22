@@ -12,9 +12,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import pandas as pd
 
 from data import aoi, load_rts
-from shared.table import SURPS, finalize, word_controls
+from shared.table import finalize, surp_cols, word_controls
 
 s = pd.read_csv("data/ns_surprisal.csv")
+SURPS = surp_cols(s)
 prev = s[["story", "zone", "word"] + SURPS].copy()
 prev["zone"] += 1                                  # the word before zone z is zone z - 1
 prev = prev.rename(columns={"word": "word_prev", **{c: c + "_prev" for c in SURPS}})
