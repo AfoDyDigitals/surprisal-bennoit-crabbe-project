@@ -1,0 +1,11 @@
+# corpora: keep the folder, not the files
+data/*
+!data/README.md
+*.csv
+!results/*_loglik.csv
+*.pt
+*.pkl
+__pycache__/
+.ipynb_checkpoints/
+.Rhistory
+.DS_Store
