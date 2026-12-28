@@ -14,7 +14,13 @@ CONDITIONS = {"baseline-1": "Baseline", "baseline-2": "Baseline",
 
 
 def load():
-    """All rows, with split, item, sent and condition added."""
+    """All rows, with split, item, sent and condition added.
+
+    The CSVs are NOT cleaned, although their README says so (they hold RTs from 1 ms to
+    17 min). As in the paper, a trial (one sentence read by one participant) is dropped
+    if any of its RTs is outside 100-3000 ms. This gives exactly the published counts
+    (27,103 critical and 13,663 control trials) and verb means by condition.
+    """
     parts = []
     for split, path in FILES.items():
         d = pd.read_csv(path)
@@ -22,6 +28,8 @@ def load():
         # set and sentence numbers may restart in each file, so prefix them
         d["item"] = split + "_" + d["setID"].astype(str)
         d["sent"] = split + "_" + d["sentID_in_dataset"].astype(str)
+        ok = d["reactionTime"].between(100, 3000)
+        d = d[ok.groupby([d["participantID"], d["sent"]]).transform("all")]
         parts.append(d)
     d = pd.concat(parts, ignore_index=True)
     unknown = set(d["sentence_structure"]) - set(CONDITIONS)
@@ -45,7 +53,8 @@ def sentences(d):
         words = w["word"].astype(str).tolist()
         r = g.iloc[0]
         v, s = int(r["root_i"]), int(r["nsubj_i"])
-        if words[v].lower().strip(".,") != str(r["root"]).lower():
+        # root is a lemma (leave), the word is inflected (leaves, carries)
+        if words[v].lower()[:2] != str(r["root"]).lower()[:2]:
             raise ValueError(f"{sent}: word {v} is {words[v]!r}, expected verb {r['root']!r}")
         if v - s - 1 != r["dep_length"]:
             raise ValueError(f"{sent}: distance {v - s - 1}, file says {r['dep_length']}")

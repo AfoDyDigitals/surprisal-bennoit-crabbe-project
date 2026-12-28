@@ -1,22 +1,29 @@
 """Ex 2(b)(c): what each predictor predicts, before looking at any reading time."""
 
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-SURPS = ["surp_full", "surp_lam8", "surp_lam4", "surp_lam2", "surp_lam1"]
+from shared.table import surp_cols
+
 d = pd.read_csv("data/sc_surprisal.csv")
+SURPS = surp_cols(d)
 
 pp = d[d.split == "control"].groupby("distance")[SURPS].mean()
 print("Ex 2(b): control items, mean surprisal (bits) by distance\n", pp.round(2), "\n", sep="")
-fig, ax = plt.subplots(figsize=(5, 3.8))
+fig, ax = plt.subplots(figsize=(6, 3.8))
 for s in SURPS:
     lab = "full" if s == "surp_full" else "λ = " + s[8:]
     ax.plot(pp.index, pp[s], "o--" if s == "surp_full" else "o-", label=lab)
 ax.set(xlabel="subject–verb distance (words)", ylabel="mean surprisal of main verb (bits)",
        xticks=[0, 4, 9])
-ax.legend()
+ax.legend(loc="center left", bbox_to_anchor=(1, 0.5), frameon=False)
 fig.tight_layout()
 fig.savefig("results/sc_predictions.png", dpi=200)
 
