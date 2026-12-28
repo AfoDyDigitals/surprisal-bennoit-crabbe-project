@@ -9,7 +9,7 @@ import numpy as np
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
-LAMBDAS = (1, 2, 4, 8)   # forgetting rates used everywhere
+LAMBDAS = (1, 2, 4, 8, 16, 32)   # forgetting rates used everywhere
 S = 20                   # memory states per word
 D = 20                   # context window for lossy surprisal (words)
 W = 200                  # context window for full surprisal (words)
