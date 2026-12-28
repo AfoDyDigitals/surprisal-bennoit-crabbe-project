@@ -44,11 +44,12 @@ python sc/02_predictions.py        # Ex 2(b)(c)
 python sc/03_table.py              # Ex 2(d) -> data/sc_verbs.csv
 Rscript shared/regress.R data/sc_verbs.csv results/sc_loglik.csv     # Ex 4(a)
 python shared/plot_loglik.py results/sc_loglik.png results/sc_loglik.csv   # Ex 4(b)
-Rscript sc/04_extra.R data/sc_verbs.csv 2                          # Ex 4(c)(d), 2 = λ_nat
+Rscript sc/04_extra.R data/sc_verbs.csv 8                          # Ex 4(c)(d), 8 = λ_nat
 ```
 
-Both datasets, Ex 4(e):
-`python shared/plot_loglik.py results/both.png results/ns_loglik.csv results/sc_loglik.csv`
+Robustness of λ_sc: `Rscript sc/05_robustness.R data/sc_verbs.csv 100`.
+200 samples per word: `python sc/01_surprisal.py 200`, then the same steps, saving `results/sc_S200_loglik.csv`.
+Both datasets, Ex 4(e): `python sc/06_compare.py`
 
 ## Table columns
 
