@@ -30,12 +30,14 @@ for (s in surps) {
 if (B > 0) {
   set.seed(1)
   by <- split(d, d$item); isc <- grepl("^crit", names(by))
-  one <- function(b) {
-    ids <- c(sample(which(isc), replace = TRUE), sample(which(!isc), replace = TRUE))
+  # all draws are made here, before the parallel part, so that the seed fixes the result
+  draws <- lapply(seq_len(B), function(b)
+    c(sample(which(isc), replace = TRUE), sample(which(!isc), replace = TRUE)))
+  one <- function(ids) {
     x <- do.call(rbind, Map(function(i, k) transform(by[[i]], item = paste0("b", k)), ids, seq_along(ids)))
     curve(x)
   }
-  r <- do.call(rbind, parallel::mclapply(seq_len(B), one, mc.cores = 2))
+  r <- do.call(rbind, parallel::mclapply(draws, one, mc.cores = if (.Platform$OS.type == "windows") 1 else 2))
   cat("\nBest lambda over", B, "resamples of the item sets\n")
   print(table(factor(surps[-1][max.col(r[, -1])], surps[-1])))
   cat("resamples where the best lambda beats full surprisal:", mean(apply(r[, -1], 1, max) > r[, 1]), "\n")
