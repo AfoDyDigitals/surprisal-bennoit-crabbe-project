@@ -3,10 +3,11 @@ data/*
 !data/README.md
 *.csv
 !results/*_loglik.csv
+!cache/*.csv
 *.pt
 *.pkl
 __pycache__/
 .ipynb_checkpoints/
 .Rhistory
 .DS_Store
-!results/*_loglik.csv
+.venv/
