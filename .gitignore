@@ -9,3 +9,4 @@ __pycache__/
 .ipynb_checkpoints/
 .Rhistory
 .DS_Store
+!results/*_loglik.csv
