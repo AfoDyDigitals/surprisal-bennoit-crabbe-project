@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reproduce every table and figure in the report.
 #
-#   bash run_all.sh                 reuse the GPT-2 surprisal in cache/ (CPU, about 30-40 min)
+#   bash run_all.sh                 reuse the GPT-2 surprisal in cache/ (CPU, about 10 min)
 #   bash run_all.sh --from-scratch  recompute the surprisal too (needs a GPU, about 2 hours)
 #
 # Needs Python 3, R and git. StructuralCost is not on GitHub: put StructuralCost_critical.csv
@@ -19,12 +19,22 @@ for f in StructuralCost_critical.csv StructuralCost_control.csv; do
   [ -f "data/$f" ] || { echo "Missing data/$f: see data/README.md"; exit 1; }
 done
 [ -d data/naturalstories ] || git clone -q --depth 1 https://github.com/languageMIT/naturalstories data/naturalstories
-python3 -m pip install -q -r requirements.txt
-Rscript -e 'if (!requireNamespace("lme4", quietly = TRUE)) install.packages("lme4", repos = "https://cloud.r-project.org")'
+# Missing Python packages go into .venv: many systems refuse a system-wide pip install.
+need="pandas, numpy, matplotlib, wordfreq, tqdm"
+pkgs="-r requirements.txt"
+if [ "${1:-}" = "--from-scratch" ]; then need="$need, torch, transformers"; pkgs="$pkgs torch transformers"; fi
+if ! python3 -c "import $need" 2>/dev/null; then
+  [ -d .venv ] || python3 -m venv .venv
+  if [ -f .venv/bin/activate ]; then . .venv/bin/activate; else . .venv/Scripts/activate; fi
+  python3 -m pip install -q $pkgs
+fi
+# lme4 goes into the user's own R library, which needs no administrator rights.
+Rscript -e 'if (!requireNamespace("lme4", quietly = TRUE)) {
+  lib <- Sys.getenv("R_LIBS_USER"); dir.create(lib, recursive = TRUE, showWarnings = FALSE)
+  install.packages("lme4", lib = lib, repos = "https://cloud.r-project.org") }'
 
 if [ "${1:-}" = "--from-scratch" ]; then
   step "GPT-2 surprisal (Ex 1(b)(c), 2(a))"
-  python3 -m pip install -q torch transformers
   python3 ns/01_surprisal.py
   python3 ns/01b_more_lambdas.py
   python3 ns/04_extra_runs.py
