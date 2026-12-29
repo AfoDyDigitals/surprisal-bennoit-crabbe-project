@@ -1,4 +1,7 @@
-"""Ex 2(b)(c): what each predictor predicts, before looking at any reading time."""
+"""Ex 2(b)(c): what each predictor predicts, before looking at any reading time.
+
+Usage: python sc/02_predictions.py [surprisal file, default data/sc_surprisal.csv]
+"""
 
 import pathlib
 import sys
@@ -12,7 +15,7 @@ import pandas as pd
 
 from shared.table import surp_cols
 
-d = pd.read_csv("data/sc_surprisal.csv")
+d = pd.read_csv(sys.argv[1] if len(sys.argv) > 1 else "data/sc_surprisal.csv")
 SURPS = surp_cols(d)
 
 pp = d[d.split == "control"].groupby("distance")[SURPS].mean()
