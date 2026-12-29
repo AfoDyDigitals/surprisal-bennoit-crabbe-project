@@ -1,0 +1,9 @@
+# enough to rerun everything from the cached surprisal (bash run_all.sh)
+pandas
+numpy
+matplotlib
+wordfreq
+tqdm
+# only for bash run_all.sh --from-scratch (GPT-2):
+# torch
+# transformers
