@@ -38,8 +38,8 @@ Longer distance slows reading: +0.028 log ms per SD of distance, chi2(1) = 206.7
 | S = 200 | 1.84 | 1.10 | 1.40 | 2.12 | **2.36** | 2.29 | 2.06 |
 
 λ_sc = 16 with the handout's S = 20, but 8 with S = 200. The two are not distinguishable: over 100
-resamples of the item sets (S = 200), λ=8 wins 51 times, 16 wins 28, 4 wins 18, 32 wins 3.
-The advantage of λ=8 over full surprisal is also not certain (95 % interval -0.3 to +1.3).
+resamples of the item sets (S = 200), λ=8 wins 47 times, 16 wins 32, 4 wins 17, 32 wins 2, 1 and 2 win once each.
+The advantage of λ=8 over full surprisal is also not certain (95 % interval -0.1 to +1.2).
 
 ## 4(c) Does surprisal explain the distance effect? (λ_nat = 8)
 Shrinkage of the distance coefficient: full 0.8 %, lossy 12.4 % (S = 20) or 14.3 % (S = 200).
